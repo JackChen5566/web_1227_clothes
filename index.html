@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StyleHub ｜ 日常穿搭選品</title>
+<style>
+:root {
+  --bg:#f6f6f3; --card:#fff; --text:#191919; --muted:#686865;
+  --line:#deded9; --accent:#d65d3a; --ink:#111; --paper:white;
+}
+body.dark {
+  --bg:#111; --card:#1d1d1d; --text:#f5f5f5; --muted:#bbb;
+  --line:#393939; --accent:#ff865f; --ink:#fafafa; --paper:#111;
+  color-scheme:dark;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth; scroll-padding-top:78px}
+body {margin:0; color:var(--text); background:var(--bg); font:16px/1.6 Arial,"PingFang TC","Microsoft JhengHei",sans-serif}
+a {text-decoration:none; color:inherit}
+button,input,select {font:inherit; color:inherit; background:transparent; border:0; padding:0; min-width:0}
+button,select {cursor:pointer}
+button,a {transition:color .2s, background .2s, transform .2s}
+:focus-visible {outline:3px solid var(--accent); outline-offset:3px}
+img {display:block; object-fit:cover; width:100%; background:#ddd9d2}
+svg {width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.wrap {width:min(1180px,90%); margin:auto}
+.row {display:flex; align-items:center; gap:12px}
+header {position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--line); z-index:5}
+.bar {height:78px; justify-content:space-between; position:relative}
+.logo {font-size:30px; font-weight:900; letter-spacing:-1.6px}
+.logo span,.accent {color:var(--accent)}
+nav {position:absolute; left:50%; transform:translateX(-50%); display:flex; gap:42px; font-weight:600}
+nav a:hover,.icon:hover {color:var(--accent)}
+.icon {display:grid; place-items:center; width:40px; height:40px; border-radius:50%}
+#menu,.dark #moon,body:not(.dark) #sun {display:none}
+.cart {font-weight:600; gap:8px; border-left:1px solid var(--line); padding-left:22px; margin-left:4px}
+#cartCount {background:#d65d3a; color:white; border-radius:30px; min-width:23px; padding:0 5px; font:bold 13px/23px Arial; text-align:center}
+section {padding:34px 0}
+.split {display:grid; grid-template-columns:43% 57%; align-items:center}
+.hero {padding-top:42px}
+.eyebrow {font:bold 13px Arial; letter-spacing:2.5px; color:var(--accent)}
+.eyebrow:before {content:""; width:35px; height:2px; background:currentColor}
+h1,h2,h3,p {margin:0}
+h1 {font-size:clamp(64px,6.7vw,94px); line-height:1.09; letter-spacing:-.055em; margin:24px 0}
+h1:after {content:""; display:inline-block; width:.15em; height:.15em; margin-left:.09em; background:var(--accent); border-radius:50%}
+p {color:var(--muted); line-height:1.85}
+.intro {max-width:94%; margin-bottom:30px}
+.btn {display:inline-flex; align-items:center; justify-content:center; gap:10px; background:var(--ink); color:var(--paper); border-radius:11px; font-weight:bold; padding:12px 22px; white-space:nowrap}
+.cta {border-radius:40px; gap:26px; padding:16px 29px}
+.btn:hover {background:#bc4929; color:white}
+.slider {position:relative}
+.slider img {height:clamp(500px,40vw,550px); border-radius:28px}
+.controls {position:absolute; bottom:24px; right:24px; gap:9px}
+.controls button,.close {color:#191919; background:white; width:43px; height:43px}
+.controls button:hover,.close:hover {background:#191919; color:white}
+.reverse {transform:rotate(180deg)}
+#progress {position:absolute; left:28px; bottom:42px; display:flex; gap:6px}
+#progress span {height:4px; width:25px; background:#ffffff70; border-radius:5px; box-shadow:0 0 4px #0002}
+#progress .active {background:white; width:42px}
+h2 {font-size:34px; line-height:1.3; letter-spacing:-1px}
+.heading {display:flex; align-items:baseline; gap:20px; margin-bottom:24px}
+.heading p {font-size:15px}
+.grid {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px}
+.category {position:relative; overflow:hidden; border-radius:18px; height:210px; text-align:left; color:white; background:#555}
+.category img,.category:after {position:absolute; inset:0; height:100%; transition:transform .35s}
+.category:after {content:""; background:linear-gradient(transparent 20%,#000a)}
+.category:hover img {transform:scale(1.06)}
+.category strong,.category svg {position:absolute; z-index:1; left:22px; bottom:20px; font-size:25px}
+.category small {display:block; font:14px/1.6 Arial}
+.category svg {left:auto; right:20px; bottom:25px; transform:rotate(-45deg)}
+form {display:grid; gap:12px}
+#filters {grid-template-columns:2fr 1fr 1fr auto; margin-bottom:24px}
+input,select,.outline {border:1px solid var(--line); background:var(--card); color:var(--text); padding:12px 15px; border-radius:11px}
+.product {border:1px solid var(--line); border-radius:18px; overflow:hidden; background:var(--card); transition:transform .25s}
+.product:hover {transform:translateY(-5px)}
+.product img {aspect-ratio:4/5}
+.info {padding:18px}
+.tag {font:bold 12px Arial; letter-spacing:1.5px; color:var(--accent)}
+h3 {margin:6px 0; font-size:20px}
+.info .row {margin-top:16px; gap:8px}
+.info button {padding:11px 6px; font-size:15px; flex:2}
+.info .outline {flex:1}
+#empty {text-align:center; padding:42px}
+#about img {height:340px; border-radius:22px}
+.copy {padding-left:10%}
+.copy p {margin-top:14px}
+#newsletter {text-align:center; margin:36px 0; padding:55px 6%; background:var(--card); border-radius:22px}
+#subscribe {grid-template-columns:1fr auto; max-width:500px; margin:22px auto 0}
+#message:not(:empty) {margin-top:15px}
+footer {border-top:1px solid var(--line); text-align:center; font-size:14px; padding:28px; color:var(--muted)}
+dialog {width:min(740px,92%); padding:0; border:none; background:var(--card); color:inherit; border-radius:22px}
+dialog::backdrop {background:#0009}
+dialog img {height:100%; min-height:400px; max-height:480px}
+.close {position:absolute; top:12px; right:12px; font-size:26px}
+dialog .copy {padding:60px 30px 34px}
+dialog p {margin-bottom:22px}
+#modalPrice {display:block; margin-top:12px}
+@media(max-width:900px) {
+  .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #menu {display:grid; order:3}
+  nav {display:none; top:100%; background:var(--card); width:100%; border:1px solid var(--line); border-radius:14px; padding:10px; box-shadow:0 12px 25px #0001}
+  nav.open {display:grid; gap:0}
+  nav a {padding:12px}
+  .hero,#about {grid-template-columns:1fr; gap:28px}
+  .slider img {height:420px}
+  #about .copy {padding:0}
+  #filters {grid-template-columns:1fr 1fr}
+  h1 {font-size:74px}
+}
+@media(max-width:560px) {
+  .bar {height:66px}
+  .logo {font-size:25px}
+  .actions {gap:4px}
+  .cart {padding-left:10px; margin:0; gap:4px}
+  .cart-label {display:none}
+  section {padding:24px 0}
+  h1 {font-size:clamp(48px,14vw,68px); margin:18px 0}
+  h2 {font-size:28px}
+  .intro {font-size:14px; margin-bottom:20px; max-width:none}
+  .intro br {display:none}
+  .slider img {height:76vw}
+  .controls {right:14px; bottom:14px}
+  #progress {left:18px; bottom:32px}
+  #progress span {width:16px}
+  .heading {display:block; margin-bottom:16px}
+  .heading p {margin-top:5px}
+  .grid {gap:12px}
+  .category {height:170px}
+  .category strong {left:12px; bottom:12px; font-size:21px}
+  .category small {font-size:12px}
+  .category svg {right:10px; bottom:39px; width:17px}
+  #products,#filters,#subscribe,dialog .split {grid-template-columns:1fr}
+  dialog img {height:34vh; min-height:0}
+  dialog .copy {padding:22px}
+  #about img {height:230px}
+}
+@media(prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto}
+  * {transition:none!important}
+}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+</svg>
+<header>
+  <div class="wrap row bar">
+    <a href="#" class="logo">Style<span>Hub</span></a>
+    <nav id="nav"><a href="#shop">商品</a><a href="#category">分類</a><a href="#about">關於</a><a href="#newsletter">訂閱</a></nav>
+    <div class="row actions">
+      <button class="icon" id="menu" aria-label="導覽選單" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+      <button class="icon" id="theme" aria-label="深色模式">
+        <svg id="moon" viewBox="0 0 24 24"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/></svg>
+        <svg id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+      </button>
+      <div class="row cart" role="status" aria-label="購物車數量">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16l1 14H3L4 7Zm4 2V6a4 4 0 0 1 8 0v3"/></svg>
+        <span class="cart-label">購物車</span><span id="cartCount">0</span>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero split">
+    <div>
+      <div class="row eyebrow">NEW SEASON 2026</div>
+      <h1>穿出<br>你的風格</h1>
+      <p class="intro">單一 index.html 的服飾購物網站範例，<br>CSS 與 JavaScript 全部整合在同一檔案，<br>可直接放到 GitHub Pages。</p>
+      <a class="btn cta" href="#shop">立即選購 <svg><use href="#arrow"/></svg></a>
+    </div>
+    <div class="slider">
+      <img id="heroImage" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1200" alt="戴墨鏡的模特兒身穿酒紅色外套，手提購物袋">
+      <div id="progress" aria-hidden="true"><span class="active"></span><span></span><span></span></div>
+      <div class="row controls">
+        <button class="icon reverse" id="prev" aria-label="上一張"><svg><use href="#arrow"/></svg></button>
+        <button class="icon" id="next" aria-label="下一張"><svg><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+  </section>
+  <section id="category">
+    <div class="heading"><h2>熱門分類</h2><p>點擊分類可直接篩選商品。</p></div>
+    <div class="grid">
+      <button class="category" data-category="top">
+        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=1200" alt="">
+        <strong>上衣<small>T-Shirt / Shirt</small></strong><svg><use href="#arrow"/></svg>
+      </button>
+      <button class="category" data-category="jacket">
+        <img src="https://images.unsplash.com/photo-1543076447-215ad9ba6923?w=1200" alt="">
+        <strong>外套<small>Jacket / Coat</small></strong><svg><use href="#arrow"/></svg>
+      </button>
+      <button class="category" data-category="pants">
+        <img src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=1200" alt="">
+        <strong>褲裝<small>Jeans / Pants</small></strong><svg><use href="#arrow"/></svg>
+      </button>
+      <button class="category" data-category="accessory">
+        <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=1200" alt="">
+        <strong>配件<small>Bag / Shoes</small></strong><svg><use href="#arrow"/></svg>
+      </button>
+    </div>
+  </section>
+  <section id="shop">
+    <div class="heading"><h2>精選商品</h2><p>搜尋、分類與價格篩選。</p></div>
+    <form id="filters">
+      <input type="search" id="keyword" aria-label="搜尋商品" placeholder="搜尋 T-Shirt、外套、牛仔褲...">
+      <select id="categoryFilter" aria-label="商品分類">
+        <option value="all">全部分類</option><option value="top">上衣</option><option value="jacket">外套</option><option value="pants">褲裝</option><option value="accessory">配件</option>
+      </select>
+      <select id="priceFilter" aria-label="商品價格">
+        <option value="all">全部價格</option><option value="low">1000 以下</option><option value="mid">1000–2000</option><option value="high">2000 以上</option>
+      </select>
+      <button class="btn outline" type="button" id="reset">重設</button>
+    </form>
+    <div class="grid" id="products">
+      <article class="product" data-name="經典純棉 T-Shirt 上衣 白色 T-Shirt" data-cat="top" data-price="690">
+        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=1200" alt="經典純棉 T-Shirt">
+        <div class="info">
+          <span class="tag">TOP · NEW</span>
+          <h3>經典純棉 T-Shirt</h3>
+          <strong>NT$ 690</strong>
+          <div class="row">
+            <button class="btn outline view" data-title="經典純棉 T-Shirt" data-desc="100% 純棉，標準版型，適合日常穿搭。"
+                    data-price="NT$ 690" data-img="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=1200">查看</button>
+            <button class="btn add">加入購物車</button>
+          </div>
+        </div>
+      </article>
+      <article class="product" data-name="城市牛仔外套 外套 丹寧 Jacket" data-cat="jacket" data-price="2280">
+        <img src="https://images.unsplash.com/photo-1543076447-215ad9ba6923?w=1200" alt="城市牛仔外套">
+        <div class="info">
+          <span class="tag">JACKET · BEST</span>
+          <h3>城市牛仔外套</h3>
+          <strong>NT$ 2,280</strong>
+          <div class="row">
+            <button class="btn outline view" data-title="城市牛仔外套" data-desc="中磅丹寧布料，寬鬆剪裁。"
+                    data-price="NT$ 2,280" data-img="https://images.unsplash.com/photo-1543076447-215ad9ba6923?w=1200">查看</button>
+            <button class="btn add">加入購物車</button>
+          </div>
+        </div>
+      </article>
+      <article class="product" data-name="寬版休閒長褲 褲裝 深色 Jeans" data-cat="pants" data-price="1480">
+        <img src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=1200" alt="寬版休閒長褲">
+        <div class="info">
+          <span class="tag">PANTS · NEW</span>
+          <h3>寬版休閒長褲</h3>
+          <strong>NT$ 1,480</strong>
+          <div class="row">
+            <button class="btn outline view" data-title="寬版休閒長褲" data-desc="俐落寬版剪裁，適合簡約穿搭。"
+                    data-price="NT$ 1,480" data-img="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=1200">查看</button>
+            <button class="btn add">加入購物車</button>
+          </div>
+        </div>
+      </article>
+      <article class="product" data-name="極簡休閒鞋 配件 鞋子 Bag" data-cat="accessory" data-price="1680">
+        <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=1200" alt="極簡休閒鞋">
+        <div class="info">
+          <span class="tag">SHOES · HOT</span>
+          <h3>極簡休閒鞋</h3>
+          <strong>NT$ 1,680</strong>
+          <div class="row">
+            <button class="btn outline view" data-title="極簡休閒鞋" data-desc="日常百搭鞋款，適合休閒與街頭風格。"
+                    data-price="NT$ 1,680" data-img="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=1200">查看</button>
+            <button class="btn add">加入購物車</button>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p id="empty" role="status" hidden>找不到符合條件的商品。</p>
+  </section>
+  <section id="about" class="split">
+    <img loading="lazy" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200" alt="服飾店內的木質展示架與服裝陳列">
+    <div class="copy">
+      <h2>關於 StyleHub</h2>
+      <p>這個範例把原本的 index.html、style.css、main.js 合併成單一 index.html，方便初學者直接上傳 GitHub Pages。</p>
+      <p>網站採用響應式設計（RWD），支援商品分類、搜尋篩選、商品詳情視窗（Modal）與購物車數量更新。你也可以切換深色模式（Dark Mode），或試試 Email 訂閱驗證。</p>
+    </div>
+  </section>
+  <section id="newsletter">
+    <h2>訂閱新品通知</h2>
+    <form id="subscribe" novalidate>
+      <input id="email" type="email" aria-label="電子郵件" placeholder="name@example.com" required>
+      <button class="btn">訂閱</button>
+    </form>
+    <p id="message" role="status"></p>
+  </section>
+</main>
+<footer>© <span id="year"></span> StyleHub · GitHub Pages Demo</footer>
+<dialog id="modal" aria-labelledby="modalTitle">
+  <div class="split">
+    <img id="modalImg" alt="">
+    <div class="copy">
+      <button class="icon close" aria-label="關閉">×</button>
+      <h2 id="modalTitle"></h2>
+      <strong id="modalPrice"></strong>
+      <p id="modalDesc"></p>
+      <button class="btn add">加入購物車</button>
+    </div>
+  </div>
+</dialog>
+<script>
+const q = selector => document.querySelector(selector);
+const qa = selector => Array.from(document.querySelectorAll(selector));
+
+// 手機導覽
+const menu = q('#menu');
+const nav = q('#nav');
+function openMenu(open) {
+  nav.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', String(open));
+}
+menu.onclick = () => openMenu(!nav.classList.contains('open'));
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) openMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') openMenu(false);
+});
+
+// 深色模式。瀏覽器限制本機儲存時，仍可在本頁切換。
+const theme = q('#theme');
+try {
+  if (localStorage.getItem('theme') === 'dark') document.body.classList.add('dark');
+} catch {}
+theme.setAttribute('aria-pressed', document.body.classList.contains('dark'));
+theme.onclick = () => {
+  const dark = document.body.classList.toggle('dark');
+  theme.setAttribute('aria-pressed', dark);
+  try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
+};
+
+// 首頁穿搭照片
+const hero = q('#heroImage');
+const slides = [
+  [hero.src, hero.alt],
+  ['https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=1200', '衣架上的自然色系服飾'],
+  ['https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1200', '黃色運動套裝穿搭']
+];
+let slide = 0;
+function changeSlide(step) {
+  slide = (slide + step + slides.length) % slides.length;
+  [hero.src, hero.alt] = slides[slide];
+  qa('#progress span').forEach((dot, i) => dot.classList.toggle('active', i === slide));
+}
+q('#prev').onclick = () => changeSlide(-1);
+q('#next').onclick = () => changeSlide(1);
+
+// 搜尋、分類和價格必須同時符合
+const keyword = q('#keyword');
+const categoryFilter = q('#categoryFilter');
+const priceFilter = q('#priceFilter');
+const products = qa('.product');
+function filterProducts() {
+  const term = keyword.value.trim().toLowerCase();
+  const category = categoryFilter.value;
+  const range = priceFilter.value;
+  let visible = 0;
+  for (const product of products) {
+    const price = Number(product.dataset.price);
+    const keywordMatch = product.dataset.name.toLowerCase().includes(term);
+    const categoryMatch = category === 'all' || product.dataset.cat === category;
+    const priceMatch = range === 'all' ||
+      (range === 'low' && price < 1000) ||
+      (range === 'mid' && price >= 1000 && price <= 2000) ||
+      (range === 'high' && price > 2000);
+    product.hidden = !(keywordMatch && categoryMatch && priceMatch);
+    if (!product.hidden) visible++;
+  }
+  q('#empty').hidden = visible > 0;
+}
+keyword.oninput = filterProducts;
+categoryFilter.onchange = filterProducts;
+priceFilter.onchange = filterProducts;
+q('#filters').onsubmit = event => event.preventDefault();
+
+// 重設與分類捷徑
+function resetFilters(category = 'all') {
+  keyword.value = '';
+  categoryFilter.value = category;
+  priceFilter.value = 'all';
+  filterProducts();
+}
+q('#reset').onclick = () => resetFilters();
+qa('.category').forEach(card => {
+  card.onclick = () => {
+    resetFilters(card.dataset.category);
+    q('#shop').scrollIntoView();
+  };
+});
+window.addEventListener('pageshow', filterProducts);
+
+// 商品詳情
+const modal = q('#modal');
+qa('.view').forEach(btn => {
+  btn.onclick = () => {
+    q('#modalImg').src = btn.dataset.img;
+    q('#modalImg').alt = btn.dataset.title;
+    q('#modalTitle').textContent = btn.dataset.title;
+    q('#modalPrice').textContent = btn.dataset.price;
+    q('#modalDesc').textContent = btn.dataset.desc;
+    modal.showModal();
+  };
+});
+q('.close').onclick = () => modal.close();
+modal.onclick = event => {
+  if (event.target === modal) modal.close();
+};
+
+// 商品卡與詳情視窗共用購物車計數
+let cart = 0;
+const cartCount = q('#cartCount');
+function addToCart() {
+  cart++;
+  cartCount.textContent = cart;
+  if (modal.open) modal.close();
+}
+qa('.add').forEach(btn => btn.onclick = addToCart);
+
+// 前端訂閱示範，不會送出資料
+const email = q('#email');
+q('#subscribe').onsubmit = event => {
+  event.preventDefault();
+  const valid = email.checkValidity();
+  email.setAttribute('aria-invalid', !valid);
+  q('#message').textContent = valid
+    ? '訂閱成功！此為前端示範，尚未連接資料庫。'
+    : '請輸入正確 Email。';
+  if (!valid) email.focus();
+};
+email.oninput = () => {
+  q('#message').textContent = '';
+  email.removeAttribute('aria-invalid');
+};
+
+// 年份
+q('#year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
